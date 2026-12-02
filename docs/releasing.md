@@ -7,6 +7,19 @@ OneDrive clients do. Users of such a package just sign in; they do not register 
 or add `client_id` or `oauth_tenant` to their configuration. An existing explicit configuration
 override still takes precedence.
 
+This fork already commits its shared registration in
+`crates/konedrived/src/config/oauth_defaults.rs`:
+
+| Setting | Bundled value |
+| --- | --- |
+| Application (client) ID | `14d9d866-f91d-497d-a1f5-ed1f80c9329a` |
+| Audience | `common` (personal, work and school) |
+
+Both plain source builds and release packages use these values automatically. GitHub
+variables and per-user configuration are optional overrides. The Microsoft registration's
+redirect URI, permissions and consent policy are managed in Entra and cannot be verified
+or changed by committing these public defaults. Real Microsoft 365 validation remains pending.
+
 The fork's maintainer must first create one compatible Microsoft Entra registration. A GitHub
 fork does not create that registration. For personal, work and school accounts together, select
 **Accounts in any organizational directory and personal Microsoft accounts**, configure
@@ -15,7 +28,8 @@ Graph permissions `Files.Read` and `User.Read` (and `Files.ReadWrite` for two-wa
 The client also requests `offline_access`. There is no client secret. Organizations still
 control consent and Conditional Access; Business sync remains experimental until tenant-tested.
 
-In the fork's GitHub **Settings → Secrets and variables → Actions → Variables**, add:
+To override the committed registration for a release, use the fork's GitHub
+**Settings → Secrets and variables → Actions → Variables**:
 
 | Repository variable | Value |
 | --- | --- |
@@ -26,10 +40,10 @@ Use `organizations` with an organization-only multi-tenant registration, or `con
 a personal-only registration. These are public identifiers/settings, not secrets. Never put
 an access token, refresh token or client secret in these variables.
 
-The Release workflow passes them to `scripts/build-rpm.sh`. It refuses to release packages
-from a fork with no shared client ID configured, rather than silently shipping upstream's
-personal registration. The code tests can run before a registration exists. Run the workflow
-as a **dry run** after configuring the variables to obtain Fedora RPM artifacts for testing.
+The Release workflow passes optional overrides to `scripts/build-rpm.sh`. With no variables
+set, it uses the committed registration above. Set `KONEDRIVE_CLIENT_ID` when using a
+`KONEDRIVE_OAUTH_TENANT` override. Run the workflow as a **dry run** to obtain Fedora RPM
+artifacts for testing before publishing a release.
 
 For a local package build, the same settings are environment variables:
 
@@ -41,7 +55,7 @@ The packager validates them, then writes `config/oauth_defaults.rs` in the archi
 tree before creating Source0. Both the binary RPM and a rebuild of its source RPM therefore
 carry the same defaults, without runtime environment variables. The checkout and users'
 configuration are untouched. Without build variables, a local build retains the committed
-defaults (upstream's personal registration). A plain `cargo build` uses those committed defaults
+defaults (this fork's shared registration). A plain `cargo build` uses those committed defaults
 too; a developer can use `sh scripts/oauth-defaults.sh write . CLIENT_ID common` to change them
 in a checkout before compiling or committing them.
 
@@ -50,9 +64,9 @@ accounts using the old registration, install the new package, restart the servic
 again. Old-client refresh tokens cannot be used with a new client ID. Remove per-user
 `client_id`/`oauth_tenant` overrides if you want to use the package defaults.
 
-The unconfigured source tree deliberately retains upstream's real personal client ID. No
-placeholder GUID or another application's client ID is presented as a working shared identity.
-Changing GitHub variables does not configure the Microsoft registration itself.
+Changing GitHub variables does not configure the Microsoft registration itself. If you fork
+this project and want your own application identity, register it once and replace the bundled
+defaults or provide release-build overrides.
 
 ## How a release happens
 

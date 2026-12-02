@@ -35,14 +35,15 @@ folder of files at their real sizes, and a file downloads when something reads i
 
 ## Status
 
-Alpha. Built for Fedora 44 and 45 with KDE Plasma 6. Unconfigured source builds use a
-personal-account app registration. Work and school sign-in is experimental and needs a compatible
-Entra app registration, either bundled once by the fork's maintainer or set in `config.toml`: see
+Alpha. Built for Fedora 44 and 45 with KDE Plasma 6. This fork bundles a shared Microsoft
+registration for personal, work and school accounts, in source builds and release packages.
+Users sign in without registering an app or setting a client ID. Work and school sign-in
+remains experimental: see
 [work and school accounts](docs/user-guide.md#work-and-school-accounts-experimental).
 Business sync has not been validated against a Microsoft 365 test tenant.
 
-Fork maintainers can [bundle a shared client ID](docs/releasing.md#shared-microsoft-registration-for-a-fork)
-in release packages so users just sign in, without registering an application themselves.
+Maintainers can [override the shared client ID](docs/releasing.md#shared-microsoft-registration-for-a-fork)
+when building release packages.
 
 ## Install
 

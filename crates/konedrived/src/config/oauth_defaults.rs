@@ -3,9 +3,8 @@
 
 use konedrive_graph::oauth::Tenant;
 
-/// Upstream's personal-account registration. A public client ID is not a secret.
-pub const DEFAULT_CLIENT_ID: &str = "384b100c-c384-4a68-99b2-17a596bb66b9";
+/// This fork's shared Microsoft registration. A public client ID is not a secret.
+pub const DEFAULT_CLIENT_ID: &str = "14d9d866-f91d-497d-a1f5-ed1f80c9329a";
 
-/// The audience the bundled registration supports. A fork's shared registration can
-/// use `Common` for personal, work and school accounts.
-pub const DEFAULT_OAUTH_TENANT: Tenant = Tenant::Consumers;
+/// Personal, work and school accounts, matching this registration's supported audiences.
+pub const DEFAULT_OAUTH_TENANT: Tenant = Tenant::Common;

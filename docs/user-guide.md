@@ -41,18 +41,18 @@ The folder starts read-only; **Two-way sync** on OneDrive Settings turns on uplo
 Your OneDrive appears in that folder: every file with its real name and size, taking no space until
 it is read.
 
-A cancelled or failed sign-in leaves nothing behind. The built-in app registration signs in
-personal Microsoft accounts. Work and school sign-in needs the configuration below.
+A cancelled or failed sign-in leaves nothing behind. This fork's built-in registration accepts
+personal, work and school sign-in. No per-user client ID is required.
 
 ## Work and school accounts (experimental)
 
-Packages built by a fork's maintainer can bundle a shared registration for personal, work and
-school accounts. With such a package, sign in normally: no registration or configuration is
-needed from each user. The maintainer's one-time setup is in [releasing.md](releasing.md#shared-microsoft-registration-for-a-fork).
+This fork bundles its shared registration in ordinary source builds and release packages.
+Sign in normally: no registration or configuration is needed from each user. Maintainers can
+override it as described in [releasing.md](releasing.md#shared-microsoft-registration-for-a-fork).
 
-Unconfigured source builds retain upstream's personal registration. A different sign-in URL cannot change
-what that registration permits. For a work or school account, use an Entra application that
-your organization allows, with the appropriate supported account types:
+Organizations still control whether the application may access their OneDrive. If you need
+to override the bundled registration, use an Entra application that your organization allows,
+with the appropriate supported account types:
 
 | `oauth_tenant` | Supported account types in Entra |
 | --- | --- |

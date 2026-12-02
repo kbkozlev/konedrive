@@ -332,8 +332,8 @@ overrides it for anyone who registers their own. `SetClientId` trims what it is 
 canonical GUID form only, and is refused while any account is signing in or signed in.
 
 `config.toml` also accepts `oauth_tenant`: `consumers`, `organizations`, or `common`. Absent
-keeps the supplied authority (the source default uses `consumers`; fork packages can bundle
-another audience with their shared registration). `ConfigStore::oauth_endpoints`
+keeps the supplied authority (this fork bundles `common` with its shared Microsoft
+registration). `ConfigStore::oauth_endpoints`
 applies the same choice to the manager's new-account sign-in and an account's OAuth client,
 including refresh and read-write reauthorization. The setting is read at startup; changing it
 requires a restart and a fresh sign-in. It changes no scopes or identity guards and cannot
