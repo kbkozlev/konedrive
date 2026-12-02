@@ -40,6 +40,10 @@ jobs:
     container: fedora:${{ matrix.fedora }}
     timeout-minutes: 120
     env:
+      # Public registration configured once by the fork's maintainer. Installed users
+      # sign in directly; they need no client_id/oauth_tenant entries in config.toml.
+      KONEDRIVE_CLIENT_ID: ${{ vars.KONEDRIVE_CLIENT_ID }}
+      KONEDRIVE_OAUTH_TENANT: ${{ vars.KONEDRIVE_OAUTH_TENANT }}
       # A release only from main: a push, or a run by hand with the dry run
       # turned off. Anything else is a dry run.
       RELEASE: >-
@@ -51,6 +55,15 @@ jobs:
       version: ${{ steps.version.outputs.version }}
       previous_tag: ${{ steps.version.outputs.previous_tag }}
     steps:
+      - name: Require the fork's shared Microsoft registration
+        env:
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          if [ "$REPOSITORY" != kartas39/konedrive ] && [ -z "$KONEDRIVE_CLIENT_ID" ]; then
+            echo "::error::Set the repository Actions variable KONEDRIVE_CLIENT_ID to your public Microsoft app registration ID. See docs/releasing.md."
+            exit 1
+          fi
+
       # git before the checkout, so that it is a repository with its history
       # and tags.
       - name: Install the tools

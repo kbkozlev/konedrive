@@ -35,8 +35,14 @@ folder of files at their real sizes, and a file downloads when something reads i
 
 ## Status
 
-Alpha. Built for Fedora 44 and 45 with KDE Plasma 6. Personal Microsoft accounts only; work and
-school accounts are not supported yet.
+Alpha. Built for Fedora 44 and 45 with KDE Plasma 6. Unconfigured source builds use a
+personal-account app registration. Work and school sign-in is experimental and needs a compatible
+Entra app registration, either bundled once by the fork's maintainer or set in `config.toml`: see
+[work and school accounts](docs/user-guide.md#work-and-school-accounts-experimental).
+Business sync has not been validated against a Microsoft 365 test tenant.
+
+Fork maintainers can [bundle a shared client ID](docs/releasing.md#shared-microsoft-registration-for-a-fork)
+in release packages so users just sign in, without registering an application themselves.
 
 ## Install
 
@@ -92,7 +98,7 @@ repository yet. Upgrading, removing and the details: [the user guide](docs/user-
 ## Roadmap
 
 1. A package repository (COPR), so that `dnf install` and `dnf upgrade` find the packages.
-2. Work and school accounts (Microsoft 365, OneDrive for Business).
+2. Validate work and school sync (Microsoft 365, OneDrive for Business) against a test tenant.
 
 ## License
 
